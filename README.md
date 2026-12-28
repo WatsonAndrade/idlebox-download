@@ -1,7 +1,7 @@
 # IdleBox
 
-Organizador de contas de jogos idle para Windows.
+Abre várias contas de jogos idle em uma janela, cada uma com o próprio login. Para Windows.
 
-**[Baixar o IdleBox](https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe)**
+**[Conhecer e baixar](https://watsonandrade.github.io/idlebox-download/)**
 
 Depois de instalado, o app se atualiza sozinho.

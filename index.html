@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdleBox: todas as suas contas de jogos idle em uma janela</title>
+<meta name="description" content="Programa para Windows que abre várias contas de jogos idle na mesma janela, cada uma com o próprio login.">
+<meta name="theme-color" content="#0F0B1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IdleBox">
+<meta property="og:description" content="Todas as suas contas de jogos idle em uma janela.">
+<meta property="og:url" content="https://watsonandrade.github.io/idlebox-download/">
+<meta property="og:image" content="https://watsonandrade.github.io/idlebox-download/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://watsonandrade.github.io/idlebox-download/">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="img/notebook.webp" as="image" fetchpriority="high">
+<link rel="preload" href="fontes/bai-jamjuree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="./"><img src="img/icone.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
+  <nav aria-label="Páginas"><a href="#telas">Telas</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="abertura-texto">
+      <h1>Todas as contas em uma janela</h1>
+      <p>O IdleBox abre várias contas de jogos idle lado a lado, cada uma com o próprio login.</p>
+      <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Baixar para Windows</a>
+    </div>
+    <img class="notebook" src="img/notebook.webp" width="2000" height="1700" fetchpriority="high" alt="Notebook com o IdleBox aberto, mostrando seis contas em grade, e o mascote espiando por trás da tela">
+  </section>
+
+  <section class="telas" id="telas">
+    <h2>Escolha como ver suas contas</h2>
+    <p>Clique em uma disposição e veja no monitor. No programa, a troca é igual.</p>
+    <fieldset class="seletor">
+      <legend>Disposição das telas</legend>
+      <input type="radio" name="tela" id="t-abas"><label for="t-abas">Uma por vez</label>
+      <input type="radio" name="tela" id="t-lado"><label for="t-lado">Lado a lado</label>
+      <input type="radio" name="tela" id="t-pilha"><label for="t-pilha">Empilhadas</label>
+      <input type="radio" name="tela" id="t-grade"><label for="t-grade">Grade</label>
+      <input type="radio" name="tela" id="t-foco" checked><label for="t-foco">Uma em destaque</label>
+      <div class="monitor">
+        <div class="vidro">
+          <img class="v-abas" src="img/abas.webp" width="1800" height="1200" loading="lazy" alt="IdleBox com uma conta ocupando a tela">
+          <img class="v-lado" src="img/lado.webp" width="1800" height="1200" loading="lazy" alt="IdleBox com duas contas lado a lado">
+          <img class="v-pilha" src="img/pilha.webp" width="1800" height="1200" loading="lazy" alt="IdleBox com uma conta em cima da outra">
+          <img class="v-grade" src="img/grade.webp" width="1800" height="1200" loading="lazy" alt="IdleBox com quatro contas em grade">
+          <img class="v-foco" src="img/foco.webp" width="1800" height="1200" loading="lazy" alt="IdleBox com uma conta grande e três pequenas ao lado">
+        </div>
+        <div class="haste"></div><div class="base"></div>
+      </div>
+    </fieldset>
+    <p class="nota">Telas reais do IdleBox. Os jogos mostrados são cenas de exemplo.</p>
+  </section>
+
+  <section class="logins">
+    <img src="img/lista.webp" width="816" height="1384" loading="lazy" alt="Lista de contas do IdleBox, separadas nos grupos Principal e Apoio, com a memória usada por cada uma">
+    <div>
+      <h2>Um login para cada conta</h2>
+      <p>As contas não se misturam, mesmo quando são do mesmo jogo. Você entra uma vez em cada uma, e o login fica salvo no seu computador.</p>
+      <p>Separe por grupos, dê nome e cor, e veja quanto de memória cada conta usa.</p>
+    </div>
+  </section>
+
+  <section class="recursos" id="recursos">
+    <h2>Pronto para ficar aberto o dia todo</h2>
+    <dl>
+      <div><dt>Recarrega sozinho</dt><dd>Se a página travar ou sair do ar, o IdleBox abre de novo.</dd></div>
+      <div><dt>Pausa e silencia</dt><dd>Pause uma conta ou um grupo inteiro e corte o som só de quem incomoda.</dd></div>
+      <div><dt>Libera memória</dt><dd>Otimize uma conta pesada pelo menu dela, sem fechar as outras.</dd></div>
+      <div><dt>Fica na bandeja</dt><dd>Feche a janela e as contas continuam abertas perto do relógio.</dd></div>
+      <div><dt>Atalhos de teclado</dt><dd>Troque de conta, recarregue e mude a disposição sem usar o mouse.</dd></div>
+      <div><dt>Atualiza sozinho</dt><dd>Baixa a versão nova em segundo plano e instala quando você sair.</dd></div>
+    </dl>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <h2>Dúvidas comuns</h2>
+    <details><summary>O Windows avisou que o aplicativo é desconhecido</summary><p>O instalador ainda não tem assinatura digital, por isso o aviso aparece. Confira se você baixou por esta página, clique em "Mais informações" e depois em "Executar assim mesmo".</p></details>
+    <details><summary>Consigo entrar com a conta Google?</summary><p>O Google bloqueia o login dentro de programas como o IdleBox. Use o e-mail e a senha do jogo, se ele tiver essa opção.</p></details>
+    <details><summary>Funciona com qualquer jogo?</summary><p>Funciona com jogos que rodam no navegador. Você cola o endereço do jogo ao adicionar a conta.</p></details>
+    <details><summary>Em quais computadores roda?</summary><p>Windows 10 ou 11, de 64 bits. O instalador tem cerca de 120 MB.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Instale e adicione sua primeira conta</h2>
+    <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Baixar para Windows</a>
+  </section>
+</main>
+
+<footer><span>IdleBox</span><a href="https://github.com/WatsonAndrade/idlebox-download/releases">Todas as versões</a></footer>
+</body>
+</html>
