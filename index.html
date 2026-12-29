@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Navegador em outro idioma vai para a página em inglês. Quem escolheu o idioma no topo fica com a escolha.
+const idioma = localStorage.idioma || (/^pt\b/i.test(navigator.language) ? 'pt' : 'en');
+if (idioma === 'en' && !/bot/i.test(navigator.userAgent)) location.replace('en/');
+</script>
 <title>IdleBox: todas as suas contas de jogos idle em uma janela</title>
 <meta name="description" content="Programa para Windows que abre várias contas de jogos idle na mesma janela, cada uma com o próprio login.">
 <meta name="theme-color" content="#0F0B1A">
@@ -13,6 +18,8 @@
 <meta property="og:image" content="https://watsonandrade.github.io/idlebox-download/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://watsonandrade.github.io/idlebox-download/">
+<link rel="alternate" hreflang="pt" href="https://watsonandrade.github.io/idlebox-download/">
+<link rel="alternate" hreflang="en" href="https://watsonandrade.github.io/idlebox-download/en/">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="img/notebook.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fontes/bai-jamjuree-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,6 +29,7 @@
 <header class="topo">
   <a class="marca" href="./"><img src="img/icone.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
   <nav aria-label="Páginas"><a href="#telas">Telas</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="idioma" href="en/" hreflang="en" lang="en" onclick="localStorage.idioma = 'en'">English</a>
 </header>
 
 <main>

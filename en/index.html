@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdleBox: all your idle game accounts in one window</title>
+<meta name="description" content="A Windows app that opens several idle game accounts in the same window, each with its own login.">
+<meta name="theme-color" content="#0F0B1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IdleBox">
+<meta property="og:description" content="All your idle game accounts in one window.">
+<meta property="og:url" content="https://watsonandrade.github.io/idlebox-download/en/">
+<meta property="og:image" content="https://watsonandrade.github.io/idlebox-download/img/en/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://watsonandrade.github.io/idlebox-download/en/">
+<link rel="alternate" hreflang="pt" href="https://watsonandrade.github.io/idlebox-download/">
+<link rel="alternate" hreflang="en" href="https://watsonandrade.github.io/idlebox-download/en/">
+<link rel="icon" href="../img/icone.png">
+<link rel="preload" href="../img/en/notebook.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../fontes/bai-jamjuree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="./"><img src="../img/icone.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
+  <nav aria-label="Sections"><a href="#layouts">Layouts</a><a href="#features">Features</a><a href="#questions">Questions</a></nav>
+  <a class="idioma" href="../" hreflang="pt" lang="pt-BR" onclick="localStorage.idioma = 'pt'">Português</a>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="abertura-texto">
+      <h1>All accounts in one window</h1>
+      <p>IdleBox opens several idle game accounts side by side, each with its own login.</p>
+      <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Download for Windows</a>
+    </div>
+    <img class="notebook" src="../img/en/notebook.webp" width="2000" height="1700" fetchpriority="high" alt="Laptop running IdleBox with six accounts in a grid, and the mascot peeking from behind the screen">
+  </section>
+
+  <section class="corte">
+    <div class="palco">
+      <h2>From one account at a time to all at once</h2>
+      <div class="janela">
+        <img class="depois" src="../img/en/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts open at the same time, in a grid">
+        <img class="metade cima" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="metade baixo" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="">
+        <span class="fio"></span>
+        <span class="salto"><img src="../img/mascote-golpe.webp" width="7616" height="448" loading="lazy" alt="IdleBox mascot holding its sword"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logins">
+    <img src="../img/en/lista.webp" width="816" height="1384" loading="lazy" alt="IdleBox account list, split into the groups Main and Support, with the memory each account uses">
+    <div>
+      <h2>One login for each account</h2>
+      <p>Accounts never mix, even when they are from the same game. Sign in to each one once, and the login stays saved on your computer.</p>
+      <p>Sort them into groups, give each one a name and a color, and see how much memory it uses.</p>
+    </div>
+  </section>
+
+  <section class="telas" id="layouts">
+    <h2>Choose how you see your accounts</h2>
+    <p>Click a layout to see it on the monitor. It works the same way in the app.</p>
+    <fieldset class="seletor">
+      <legend>Screen layout</legend>
+      <input type="radio" name="tela" id="t-abas"><label for="t-abas">One at a time</label>
+      <input type="radio" name="tela" id="t-lado"><label for="t-lado">Side by side</label>
+      <input type="radio" name="tela" id="t-pilha"><label for="t-pilha">Stacked</label>
+      <input type="radio" name="tela" id="t-grade"><label for="t-grade">Grid</label>
+      <input type="radio" name="tela" id="t-foco" checked><label for="t-foco">One spotlighted</label>
+      <div class="monitor">
+        <img class="espia" src="../img/mascote-rosto.webp" width="640" height="640" loading="lazy" alt="">
+        <div class="vidro">
+          <img class="v-abas" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account filling the screen">
+          <img class="v-lado" src="../img/en/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with two accounts side by side">
+          <img class="v-pilha" src="../img/en/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account above the other">
+          <img class="v-grade" src="../img/en/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts in a grid">
+          <img class="v-foco" src="../img/en/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one large account and three small ones beside it">
+        </div>
+        <div class="haste"></div><div class="base"></div>
+      </div>
+    </fieldset>
+    <p class="nota">Real IdleBox screens. The games shown are sample scenes.</p>
+  </section>
+
+  <section class="recursos" id="features">
+    <h2>Made to stay open all day</h2>
+    <dl>
+      <div><dt>Reloads by itself</dt><dd>If a page freezes or goes offline, IdleBox opens it again.</dd></div>
+      <div><dt>Pauses and mutes</dt><dd>Pause one account or a whole group, and mute only the noisy ones.</dd></div>
+      <div><dt>Frees memory</dt><dd>Optimize a heavy account from its menu without closing the others.</dd></div>
+      <div><dt>Stays in the tray</dt><dd>Close the window and your accounts keep running, next to the clock.</dd></div>
+      <div><dt>Keyboard shortcuts</dt><dd>Switch accounts, reload and change the layout without the mouse.</dd></div>
+      <div><dt>Updates in the app</dt><dd>It tells you about new versions, and you choose when to download.</dd></div>
+    </dl>
+  </section>
+
+  <section class="duvidas" id="questions">
+    <h2>Common questions</h2>
+    <details><summary>Windows warned me about an unrecognized app</summary><p>The installer is not digitally signed yet, so Windows shows this warning. Make sure you downloaded it from this page, click "More info" and then "Run anyway".</p></details>
+    <details><summary>Can I sign in with Google?</summary><p>Yes. The Google sign-in opens inside the account itself, and each account keeps its login separate from the others.</p></details>
+    <details><summary>Does it work with any game?</summary><p>It works with games that run in a browser. You paste the game address when you add the account.</p></details>
+    <details><summary>Which computers can run it?</summary><p>Windows 10 or 11, 64-bit. The installer is about 120 MB. The app is in English and Portuguese.</p></details>
+  </section>
+
+  <section class="final">
+    <img src="../img/mascote-inteiro.webp" width="829" height="848" loading="lazy" alt="IdleBox mascot leaping with its sword in hand">
+    <div>
+      <h2>Install it and add your first account</h2>
+      <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Download for Windows</a>
+    </div>
+  </section>
+</main>
+
+<footer><span>IdleBox</span><a href="https://github.com/WatsonAndrade/idlebox-download/releases">All versions</a></footer>
+</body>
+</html>
