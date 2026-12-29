@@ -81,7 +81,7 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 .palco { display: grid; align-content: center; justify-items: center; gap: clamp(40px, 8vh, 78px); padding: 56px 18px 90px; }
 .corte h2 { position: relative; z-index: 1; text-align: center; }
 /* Tudo na cena é medido pela largura da janela (cqw), para o corte bater em qualquer tela. */
-.janela { --tam: 36cqw; --fimx: 78cqw; --fimy: 33cqw; container-type: inline-size; position: relative; width: min(1000px, 100%, (100dvh - 300px) * 1.58); aspect-ratio: 1800 / 1140; }
+.janela { --t: 36; --tam: calc(var(--t) * 1cqw); --fimx: 78cqw; --fimy: 33cqw; container-type: inline-size; position: relative; width: min(1000px, 100%, (100dvh - 300px) * 1.58); aspect-ratio: 1800 / 1140; }
 .janela > img { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid var(--borda-tela); border-radius: var(--raio); }
 .metade, .fio { display: none; }
 /* As metades se sobrepõem um fio, para a emenda não aparecer antes do corte. */
@@ -90,7 +90,7 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 /* Mesma reta do clip-path acima, de x = -3cqw a x = 103cqw. */
 .fio { position: absolute; left: -3cqw; top: calc(20.86cqw - 2px); width: 111.8cqw; height: 4px; rotate: 18.54deg; background: linear-gradient(90deg, transparent, var(--fio) 14%); transform-origin: left; }
 .salto { position: absolute; left: 0; top: 0; width: var(--tam); height: var(--tam); overflow: hidden; transform: translate(var(--fimx), var(--fimy)); }
-.salto img { width: 1700%; max-width: none; height: 100%; }
+.salto img { width: 800%; max-width: none; height: 400%; }
 
 .telas { text-align: center; }
 .telas > p { margin: 16px auto 0; }
@@ -140,7 +140,7 @@ footer a:hover { color: var(--texto); }
   .logins { grid-template-columns: 1fr; }
   .logins img { order: 2; }
   .palco { gap: 60px; }
-  .janela { --tam: 44cqw; --fimx: 58cqw; --fimy: 38cqw; }
+  .janela { --t: 44; --fimx: 58cqw; --fimy: 38cqw; }
   .final { grid-template-columns: 1fr; text-align: center; }
   .final img { width: min(260px, 70%); justify-self: center; }
 }
@@ -175,10 +175,10 @@ footer a:hover { color: var(--texto); }
   }
   @keyframes cima { 0%, 46% { transform: none; opacity: 1; } 55% { opacity: 1; } 74%, 100% { transform: translate(9%, -26%) rotate(5deg); opacity: 0; } }
   @keyframes baixo { 0%, 46% { transform: none; opacity: 1; } 55% { opacity: 1; } 74%, 100% { transform: translate(-9%, 26%) rotate(5deg); opacity: 0; } }
-  @keyframes fio { 0%, 26% { transform: scaleX(0); opacity: 1; } 46% { transform: scaleX(1); opacity: 1; } 56%, 100% { transform: scaleX(1); opacity: 0; } }
-  /* .1874 e .9084 são a posição da ponta da lâmina no quadro do arrasto: é ela que anda sobre a reta do corte. */
-  @keyframes salto { 0% { transform: translate(-75cqw, 8cqw); } 10% { transform: translate(-34cqw, -14cqw); } 18%, 26% { transform: translate(calc(-3cqw - .1874 * var(--tam)), calc(20.86cqw - .9084 * var(--tam))); } 46% { transform: translate(calc(103cqw - .1874 * var(--tam)), calc(56.4cqw - .9084 * var(--tam))); } 52% { transform: translate(calc(var(--fimx) + 11cqw), calc(var(--fimy) - 9cqw)); } 58%, 100% { transform: translate(var(--fimx), var(--fimy)); } }
-  @keyframes golpe { 0% { transform: translateX(-5.8824%); } 8% { transform: translateX(-11.7647%); } 12% { transform: translateX(-17.6471%); } 16% { transform: translateX(-23.5294%); } 20% { transform: translateX(-29.4118%); } 22% { transform: translateX(-35.2941%); } 24% { transform: translateX(-41.1765%); } 46.0% { transform: translateX(-47.0588%); } 47.4% { transform: translateX(-52.9412%); } 48.8% { transform: translateX(-58.8235%); } 50.2% { transform: translateX(-64.7059%); } 51.6% { transform: translateX(-70.5882%); } 53.0% { transform: translateX(-76.4706%); } 54.4% { transform: translateX(-82.3529%); } 55.8% { transform: translateX(-88.2353%); } 57.2% { transform: translateX(-94.1176%); } 100% { transform: translateX(-94.1176%); } }
+  @keyframes fio { 0%, 25.30% { transform: scaleX(0); opacity: 1; } 28.00% { transform: scaleX(calc((0.00 + 0.7747 * var(--t)) / 106)); opacity: 1; } 31.59% { transform: scaleX(calc((21.14 + 0.6358 * var(--t)) / 106)); opacity: 1; } 31.60% { transform: scaleX(calc((21.20 + 0.6060 * var(--t)) / 106)); opacity: 1; } 35.19% { transform: scaleX(calc((42.34 + 0.4671 * var(--t)) / 106)); opacity: 1; } 35.20% { transform: scaleX(calc((42.40 + 0.4250 * var(--t)) / 106)); opacity: 1; } 38.79% { transform: scaleX(calc((63.54 + 0.2861 * var(--t)) / 106)); opacity: 1; } 38.80% { transform: scaleX(calc((63.60 + 0.2628 * var(--t)) / 106)); opacity: 1; } 42.39% { transform: scaleX(calc((84.74 + 0.1239 * var(--t)) / 106)); opacity: 1; } 42.40% { transform: scaleX(calc((84.80 + 0.1393 * var(--t)) / 106)); opacity: 1; } 45.99% { transform: scaleX(calc((105.94 + 0.0004 * var(--t)) / 106)); opacity: 1; } 47% { transform: scaleX(1); opacity: 1; } 56%, 100% { transform: scaleX(1); opacity: 0; } }
+  /* Quadros-chave de fio, salto e golpe gerados a partir da ponta da lâmina em cada quadro: é ela que anda sobre a reta do corte. */
+  @keyframes salto { 0% { transform: translate(-75cqw, 8cqw); } 10%, 24% { transform: translate(-6cqw, calc(24.86cqw + -0.5268 * var(--tam))); } 28.00% { transform: translate(calc(-3.00cqw + -0.0000 * var(--tam)), calc(20.86cqw + -0.5268 * var(--tam))); } 31.59% { transform: translate(calc(18.14cqw + -0.1389 * var(--tam)), calc(27.95cqw + -0.5734 * var(--tam))); } 31.60% { transform: translate(calc(18.20cqw + -0.1393 * var(--tam)), calc(27.97cqw + -0.6016 * var(--tam))); } 35.19% { transform: translate(calc(39.34cqw + -0.2782 * var(--tam)), calc(35.06cqw + -0.6482 * var(--tam))); } 35.20% { transform: translate(calc(39.40cqw + -0.2786 * var(--tam)), calc(35.08cqw + -0.6670 * var(--tam))); } 38.79% { transform: translate(calc(60.54cqw + -0.4175 * var(--tam)), calc(42.17cqw + -0.7136 * var(--tam))); } 38.80% { transform: translate(calc(60.60cqw + -0.4178 * var(--tam)), calc(42.19cqw + -0.7243 * var(--tam))); } 42.39% { transform: translate(calc(81.74cqw + -0.5567 * var(--tam)), calc(49.27cqw + -0.7709 * var(--tam))); } 42.40% { transform: translate(calc(81.80cqw + -0.5571 * var(--tam)), calc(49.29cqw + -0.7948 * var(--tam))); } 45.99% { transform: translate(calc(102.94cqw + -0.6960 * var(--tam)), calc(56.38cqw + -0.8414 * var(--tam))); } 52%, 100% { transform: translate(var(--fimx), var(--fimy)); } }
+  @keyframes golpe { 0.00% { transform: translate(-0%, -0%); } 10.00% { transform: translate(-12.5%, -0%); } 11.27% { transform: translate(-25%, -0%); } 12.55% { transform: translate(-37.5%, -0%); } 13.82% { transform: translate(-50%, -0%); } 15.09% { transform: translate(-62.5%, -0%); } 16.36% { transform: translate(-75%, -0%); } 17.64% { transform: translate(-87.5%, -0%); } 18.91% { transform: translate(-0%, -25%); } 20.18% { transform: translate(-12.5%, -25%); } 21.45% { transform: translate(-25%, -25%); } 22.73% { transform: translate(-37.5%, -25%); } 24.00% { transform: translate(-50%, -25%); } 25.30% { transform: translate(-62.5%, -25%); } 26.60% { transform: translate(-75%, -25%); } 28.00% { transform: translate(-87.5%, -25%); } 31.60% { transform: translate(-0%, -50%); } 35.20% { transform: translate(-12.5%, -50%); } 38.80% { transform: translate(-25%, -50%); } 42.40% { transform: translate(-37.5%, -50%); } 46.00% { transform: translate(-50%, -50%); } 47.20% { transform: translate(-62.5%, -50%); } 48.40% { transform: translate(-75%, -50%); } 49.60% { transform: translate(-87.5%, -50%); } 50.80% { transform: translate(-0%, -75%); } 52.00% { transform: translate(-12.5%, -75%); } 54.33% { transform: translate(-25%, -75%); } 56.67% { transform: translate(-37.5%, -75%); } 59.00% { transform: translate(-50%, -75%); } 61.33% { transform: translate(-62.5%, -75%); } 63.67% { transform: translate(-75%, -75%); } 66.00% { transform: translate(-87.5%, -75%); } 100% { transform: translate(-87.5%, -75%); } }
   @keyframes espiar { from { transform: translateY(70%); } }
   @keyframes subir { from { transform: translateY(18%); opacity: 0; } }
 }
