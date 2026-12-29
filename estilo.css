@@ -88,7 +88,8 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 .duvidas { max-width: 820px; }
 .duvidas h2 { margin-bottom: 28px; }
 details { border-bottom: 1px solid var(--linha); }
-summary { padding: 20px 0; font-weight: 600; font-size: 1.08rem; cursor: pointer; }
+summary { margin: 0 -12px; padding: 20px 12px; font-weight: 600; font-size: 1.08rem; cursor: pointer; }
+summary:focus-visible { outline-offset: -6px; }
 summary::marker { color: #A974FA; }
 details p { padding: 0 0 22px 20px; }
 
