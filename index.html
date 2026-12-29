@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html data-tema="escuro" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,21 @@ if (idioma === 'en' && !/bot/i.test(navigator.userAgent)) location.replace('en/'
 <title>IdleBox: todas as suas contas de jogos idle em uma janela</title>
 <meta name="description" content="Programa para Windows que abre várias contas de jogos idle na mesma janela, cada uma com o próprio login.">
 <meta name="theme-color" content="#0F0B1A">
+<script>
+// Tema do sistema, até a pessoa escolher outro no botão do topo.
+const temaDoSistema = matchMedia('(prefers-color-scheme: light)');
+function mostrarTema() {
+  const tema = localStorage.tema || (temaDoSistema.matches ? 'claro' : 'escuro');
+  document.documentElement.dataset.tema = tema;
+  document.querySelector('meta[name=theme-color]').content = tema === 'claro' ? '#F6F3FB' : '#0F0B1A';
+}
+function trocarTema() {
+  localStorage.tema = document.documentElement.dataset.tema === 'claro' ? 'escuro' : 'claro';
+  mostrarTema();
+}
+mostrarTema();
+temaDoSistema.addEventListener('change', mostrarTema);
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="IdleBox">
 <meta property="og:description" content="Todas as suas contas de jogos idle em uma janela.">
@@ -21,14 +36,14 @@ if (idioma === 'en' && !/bot/i.test(navigator.userAgent)) location.replace('en/'
 <link rel="alternate" hreflang="pt" href="https://watsonandrade.github.io/idlebox-download/">
 <link rel="alternate" hreflang="en" href="https://watsonandrade.github.io/idlebox-download/en/">
 <link rel="icon" href="img/icone.png">
-<link rel="preload" href="img/notebook.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fontes/bai-jamjuree-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo">
-  <a class="marca" href="./"><img src="img/icone.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
+  <a class="marca" href="./"><img class="so-escuro" src="img/icone.png" width="36" height="36" alt=""><img class="so-claro" src="img/icone-claro.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
   <nav aria-label="Páginas"><a href="#telas">Telas</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a></nav>
+  <button class="tema" type="button" onclick="trocarTema()"><span class="so-escuro" aria-label="Mudar para o tema claro">Claro</span><span class="so-claro" aria-label="Mudar para o tema escuro">Escuro</span></button>
   <a class="idioma" href="en/" hreflang="en" lang="en" onclick="localStorage.idioma = 'en'">English</a>
 </header>
 
@@ -39,24 +54,29 @@ if (idioma === 'en' && !/bot/i.test(navigator.userAgent)) location.replace('en/'
       <p>O IdleBox abre várias contas de jogos idle lado a lado, cada uma com o próprio login.</p>
       <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Baixar para Windows</a>
     </div>
-    <img class="notebook" src="img/notebook.webp" width="2000" height="1700" fetchpriority="high" alt="Notebook com o IdleBox aberto, mostrando seis contas em grade, e o mascote espiando por trás da tela">
+    <img class="so-escuro notebook" src="img/notebook.webp" width="2000" height="1700" loading="lazy" fetchpriority="high" alt="Notebook com o IdleBox aberto, mostrando seis contas em grade, e o mascote espiando por trás da tela">
+    <img class="so-claro notebook" src="img/claro/notebook.webp" width="2000" height="1700" loading="lazy" fetchpriority="high" alt="Notebook com o IdleBox aberto, mostrando seis contas em grade, e o mascote espiando por trás da tela">
   </section>
 
   <section class="corte">
     <div class="palco">
       <h2>De uma conta por vez para todas juntas</h2>
       <div class="janela">
-        <img class="depois" src="img/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com quatro contas abertas ao mesmo tempo, em grade">
-        <img class="metade cima" src="img/uma.webp" width="1800" height="1140" loading="lazy" alt="">
-        <img class="metade baixo" src="img/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-escuro depois" src="img/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com quatro contas abertas ao mesmo tempo, em grade">
+        <img class="so-claro depois" src="img/claro/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com quatro contas abertas ao mesmo tempo, em grade">
+        <img class="so-escuro metade cima" src="img/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-claro metade cima" src="img/claro/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-escuro metade baixo" src="img/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-claro metade baixo" src="img/claro/uma.webp" width="1800" height="1140" loading="lazy" alt="">
         <span class="fio"></span>
-        <span class="salto"><img src="img/mascote-golpe.webp" width="7616" height="448" loading="lazy" alt="Mascote do IdleBox com a espada na mão"></span>
+        <span class="salto"><img class="so-escuro" src="img/mascote-golpe.webp" width="7616" height="448" loading="lazy" alt="Mascote do IdleBox com a espada na mão"><img class="so-claro" src="img/mascote-golpe-claro.webp" width="7616" height="448" loading="lazy" alt="Mascote do IdleBox com a espada na mão"></span>
       </div>
     </div>
   </section>
 
   <section class="logins">
-    <img src="img/lista.webp" width="816" height="1384" loading="lazy" alt="Lista de contas do IdleBox, separadas nos grupos Principal e Apoio, com a memória usada por cada uma">
+    <img class="so-escuro" src="img/lista.webp" width="816" height="1384" loading="lazy" alt="Lista de contas do IdleBox, separadas nos grupos Principal e Apoio, com a memória usada por cada uma">
+    <img class="so-claro" src="img/claro/lista.webp" width="816" height="1384" loading="lazy" alt="Lista de contas do IdleBox, separadas nos grupos Principal e Apoio, com a memória usada por cada uma">
     <div>
       <h2>Um login para cada conta</h2>
       <p>As contas não se misturam, mesmo quando são do mesmo jogo. Você entra uma vez em cada uma, e o login fica salvo no seu computador.</p>
@@ -75,13 +95,19 @@ if (idioma === 'en' && !/bot/i.test(navigator.userAgent)) location.replace('en/'
       <input type="radio" name="tela" id="t-grade"><label for="t-grade">Grade</label>
       <input type="radio" name="tela" id="t-foco" checked><label for="t-foco">Uma em destaque</label>
       <div class="monitor">
-        <img class="espia" src="img/mascote-rosto.webp" width="640" height="640" loading="lazy" alt="">
+        <img class="so-escuro espia" src="img/mascote-rosto.webp" width="720" height="720" loading="lazy" alt="">
+        <img class="so-claro espia" src="img/mascote-rosto-claro.webp" width="720" height="720" loading="lazy" alt="">
         <div class="vidro">
-          <img class="v-abas" src="img/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta ocupando a tela">
-          <img class="v-lado" src="img/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com duas contas lado a lado">
-          <img class="v-pilha" src="img/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta em cima da outra">
-          <img class="v-grade" src="img/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com quatro contas em grade">
-          <img class="v-foco" src="img/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta grande e três pequenas ao lado">
+          <img class="so-escuro v-abas" src="img/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta ocupando a tela">
+          <img class="so-claro v-abas" src="img/claro/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta ocupando a tela">
+          <img class="so-escuro v-lado" src="img/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com duas contas lado a lado">
+          <img class="so-claro v-lado" src="img/claro/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com duas contas lado a lado">
+          <img class="so-escuro v-pilha" src="img/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta em cima da outra">
+          <img class="so-claro v-pilha" src="img/claro/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta em cima da outra">
+          <img class="so-escuro v-grade" src="img/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com quatro contas em grade">
+          <img class="so-claro v-grade" src="img/claro/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com quatro contas em grade">
+          <img class="so-escuro v-foco" src="img/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta grande e três pequenas ao lado">
+          <img class="so-claro v-foco" src="img/claro/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox com uma conta grande e três pequenas ao lado">
         </div>
         <div class="haste"></div><div class="base"></div>
       </div>
@@ -110,7 +136,8 @@ if (idioma === 'en' && !/bot/i.test(navigator.userAgent)) location.replace('en/'
   </section>
 
   <section class="final">
-    <img src="img/mascote-inteiro.webp" width="829" height="848" loading="lazy" alt="Mascote do IdleBox saltando com a espada na mão">
+    <img class="so-escuro" src="img/mascote-inteiro.webp" width="900" height="900" loading="lazy" alt="Mascote do IdleBox saltando com a espada na mão">
+    <img class="so-claro" src="img/mascote-inteiro-claro.webp" width="900" height="900" loading="lazy" alt="Mascote do IdleBox saltando com a espada na mão">
     <div>
       <h2>Instale e adicione sua primeira conta</h2>
       <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Baixar para Windows</a>

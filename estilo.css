@@ -12,9 +12,36 @@
   --suave: #B8A9CC;
   --roxo: #7C3AED;
   --lilas: #D8B4FE;
+  --marca: #A974FA;
+  --borda-tela: #4b3a6b;
+  --fio: #fff;
+  --moldura: #08060d;
+  --contorno-moldura: #3a314b;
+  --sombra: #05030a;
+  --haste-1: #1b1626;
+  --haste-2: #37304a;
+  --base: #4a4160;
   --raio: 12px;
   --titulo: "Bai Jamjuree", "Segoe UI", system-ui, sans-serif;
   --suavizar: cubic-bezier(.23, 1, .32, 1);
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #F6F3FB;
+  --fundo-2: #EAE3F7;
+  --linha: #CFC2E8;
+  --texto: #221735;
+  --suave: #5E5175;
+  --lilas: #6D28D9;
+  --marca: #7C3AED;
+  --borda-tela: #CFC2E8;
+  --fio: #7C3AED;
+  --moldura: #2a2438;
+  --contorno-moldura: #B9AED0;
+  --sombra: #7b62ab;
+  --haste-1: #b6acca;
+  --haste-2: #d9d2e6;
+  --base: #c3b9d6;
 }
 
 * { box-sizing: border-box; }
@@ -25,6 +52,7 @@ a { color: inherit; }
 h1, h2 { margin: 0; font-family: var(--titulo); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
 h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); }
+:root[data-tema="claro"] .so-escuro, :root[data-tema="escuro"] .so-claro { display: none; }
 p { margin: 0; color: var(--suave); max-width: 58ch; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--lilas); outline-offset: 3px; border-radius: 6px; }
 section, .topo, footer { width: min(1240px, 100% - 48px); margin-inline: auto; }
@@ -32,12 +60,14 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 
 .topo { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .marca { display: flex; align-items: center; gap: 10px; font: 700 1.35rem/1 var(--titulo); text-decoration: none; }
-.marca b { color: #A974FA; }
+.marca b { color: var(--marca); }
 .topo nav { display: flex; gap: 28px; margin-left: auto; }
 .topo nav a { color: var(--suave); text-decoration: none; font-size: .95rem; padding: 8px 0; }
 .topo nav a:hover { color: var(--texto); }
-.idioma { margin-left: 28px; padding: 9px 14px; border: 1px solid var(--linha); border-radius: var(--raio); font-size: .95rem; line-height: 1.3; text-decoration: none; transition: border-color 160ms ease; }
-.idioma:hover { border-color: var(--lilas); }
+.tema, .idioma { padding: 9px 14px; border: 1px solid var(--linha); border-radius: var(--raio); background: none; color: inherit; font: 400 .95rem/1.3 "Inter", sans-serif; text-decoration: none; cursor: pointer; transition: border-color 160ms ease; }
+.tema { margin-left: 28px; }
+.idioma { margin-left: 8px; }
+.tema:hover, .idioma:hover { border-color: var(--lilas); }
 
 .baixar { display: inline-block; padding: 17px 30px; border-radius: var(--raio); background: var(--roxo); color: #fff; font: 600 1.1rem/1 "Inter", sans-serif; text-decoration: none; white-space: nowrap; transition: background-color 160ms ease, transform 160ms var(--suavizar); }
 .baixar:hover { background: #6D28D9; }
@@ -52,13 +82,13 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 .corte h2 { position: relative; z-index: 1; text-align: center; }
 /* Tudo na cena é medido pela largura da janela (cqw), para o corte bater em qualquer tela. */
 .janela { --tam: 36cqw; --fimx: 78cqw; --fimy: 33cqw; container-type: inline-size; position: relative; width: min(1000px, 100%, (100dvh - 300px) * 1.58); aspect-ratio: 1800 / 1140; }
-.janela > img { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid #4b3a6b; border-radius: var(--raio); }
+.janela > img { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid var(--borda-tela); border-radius: var(--raio); }
 .metade, .fio { display: none; }
 /* As metades se sobrepõem um fio, para a emenda não aparecer antes do corte. */
 .cima { clip-path: polygon(-1% -1%, 101% -1%, 101% 88.3%, -1% 34.3%); }
 .baixo { clip-path: polygon(-1% 34%, 101% 88%, 101% 101%, -1% 101%); }
 /* Mesma reta do clip-path acima, de x = -3cqw a x = 103cqw. */
-.fio { position: absolute; left: -3cqw; top: calc(20.86cqw - 2px); width: 111.8cqw; height: 4px; rotate: 18.54deg; background: linear-gradient(90deg, transparent, #fff 14%); transform-origin: left; }
+.fio { position: absolute; left: -3cqw; top: calc(20.86cqw - 2px); width: 111.8cqw; height: 4px; rotate: 18.54deg; background: linear-gradient(90deg, transparent, var(--fio) 14%); transform-origin: left; }
 .salto { position: absolute; left: 0; top: 0; width: var(--tam); height: var(--tam); overflow: hidden; transform: translate(var(--fimx), var(--fimy)); }
 .salto img { width: 1700%; max-width: none; height: 100%; }
 
@@ -72,11 +102,11 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 .seletor input:focus-visible + label { outline: 3px solid var(--lilas); outline-offset: 3px; }
 .monitor { position: relative; isolation: isolate; width: min(1000px, 100%); margin: clamp(70px, 17vw, 184px) auto 0; }
 .espia { position: absolute; z-index: -1; left: 6%; bottom: 100%; width: 24%; margin-bottom: -4.8%; }
-.vidro { position: relative; box-sizing: content-box; aspect-ratio: 1800 / 1140; padding: 0; border: clamp(7px, 1.2vw, 14px) solid #08060d; border-bottom-width: clamp(12px, 2.2vw, 26px); border-radius: 16px; background: #08060d; box-shadow: 0 0 0 2px #3a314b, 0 40px 80px -30px #05030a; overflow: hidden; }
+.vidro { position: relative; box-sizing: content-box; aspect-ratio: 1800 / 1140; padding: 0; border: clamp(7px, 1.2vw, 14px) solid var(--moldura); border-bottom-width: clamp(12px, 2.2vw, 26px); border-radius: 16px; background: var(--moldura); box-shadow: 0 0 0 2px var(--contorno-moldura), 0 40px 80px -30px var(--sombra); overflow: hidden; }
 .vidro img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4px; opacity: 0; transition: opacity 260ms ease; }
 #t-abas:checked ~ .monitor .v-abas, #t-lado:checked ~ .monitor .v-lado, #t-pilha:checked ~ .monitor .v-pilha, #t-grade:checked ~ .monitor .v-grade, #t-foco:checked ~ .monitor .v-foco { opacity: 1; }
-.haste { width: 17%; height: clamp(28px, 6vw, 72px); margin: 2px auto 0; background: linear-gradient(#1b1626, #37304a); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
-.base { width: 34%; height: clamp(6px, 1vw, 12px); margin: 0 auto; border-radius: 6px 6px 3px 3px; background: #4a4160; }
+.haste { width: 17%; height: clamp(28px, 6vw, 72px); margin: 2px auto 0; background: linear-gradient(var(--haste-1), var(--haste-2)); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+.base { width: 34%; height: clamp(6px, 1vw, 12px); margin: 0 auto; border-radius: 6px 6px 3px 3px; background: var(--base); }
 .telas .nota { margin-top: 28px; font-size: .9rem; }
 
 .logins { display: grid; grid-template-columns: 4fr 6fr; align-items: center; gap: clamp(32px, 7vw, 96px); }
@@ -92,7 +122,7 @@ section { padding-block: clamp(44px, 5.6vw, 76px); }
 details { border-bottom: 1px solid var(--linha); }
 summary { margin: 0 -12px; padding: 20px 12px; font-weight: 600; font-size: 1.08rem; cursor: pointer; }
 summary:focus-visible { outline-offset: -6px; }
-summary::marker { color: #A974FA; }
+summary::marker { color: var(--marca); }
 details p { padding: 0 0 22px 20px; }
 
 .final { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(28px, 6vw, 88px); padding-block: 40px 96px; }
@@ -116,6 +146,8 @@ footer a:hover { color: var(--texto); }
 }
 @media (max-width: 560px) {
   .topo nav { display: none; }
+  .tema { margin-left: auto; }
+  .tema, .idioma { padding-inline: 11px; }
   .baixar { display: block; text-align: center; }
   .seletor label { padding: 11px 13px; font-size: .9rem; }
   .recursos dl { grid-template-columns: 1fr; gap: 28px; }
@@ -138,14 +170,14 @@ footer a:hover { color: var(--texto); }
     .fio { animation-name: fio; }
     .salto { animation-name: salto; }
     .salto img { animation-name: golpe; animation-timing-function: step-end; }
-    .espia { animation: espiar linear both; animation-timeline: view(); animation-range: entry 40% cover 38%; }
+    .espia { animation: espiar linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
     .final img { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
   @keyframes cima { 0%, 46% { transform: none; opacity: 1; } 55% { opacity: 1; } 74%, 100% { transform: translate(9%, -26%) rotate(5deg); opacity: 0; } }
   @keyframes baixo { 0%, 46% { transform: none; opacity: 1; } 55% { opacity: 1; } 74%, 100% { transform: translate(-9%, 26%) rotate(5deg); opacity: 0; } }
   @keyframes fio { 0%, 26% { transform: scaleX(0); opacity: 1; } 46% { transform: scaleX(1); opacity: 1; } 56%, 100% { transform: scaleX(1); opacity: 0; } }
-  /* .0479 e .8524 são a posição da ponta da lâmina no quadro do arrasto: é ela que anda sobre a reta do corte. */
-  @keyframes salto { 0% { transform: translate(-75cqw, 8cqw); } 10% { transform: translate(-34cqw, -14cqw); } 18%, 26% { transform: translate(calc(-3cqw - .0479 * var(--tam)), calc(20.86cqw - .8524 * var(--tam))); } 46% { transform: translate(calc(103cqw - .0479 * var(--tam)), calc(56.4cqw - .8524 * var(--tam))); } 52% { transform: translate(calc(var(--fimx) + 11cqw), calc(var(--fimy) - 9cqw)); } 58%, 100% { transform: translate(var(--fimx), var(--fimy)); } }
+  /* .1874 e .9084 são a posição da ponta da lâmina no quadro do arrasto: é ela que anda sobre a reta do corte. */
+  @keyframes salto { 0% { transform: translate(-75cqw, 8cqw); } 10% { transform: translate(-34cqw, -14cqw); } 18%, 26% { transform: translate(calc(-3cqw - .1874 * var(--tam)), calc(20.86cqw - .9084 * var(--tam))); } 46% { transform: translate(calc(103cqw - .1874 * var(--tam)), calc(56.4cqw - .9084 * var(--tam))); } 52% { transform: translate(calc(var(--fimx) + 11cqw), calc(var(--fimy) - 9cqw)); } 58%, 100% { transform: translate(var(--fimx), var(--fimy)); } }
   @keyframes golpe { 0% { transform: translateX(-5.8824%); } 8% { transform: translateX(-11.7647%); } 12% { transform: translateX(-17.6471%); } 16% { transform: translateX(-23.5294%); } 20% { transform: translateX(-29.4118%); } 22% { transform: translateX(-35.2941%); } 24% { transform: translateX(-41.1765%); } 46.0% { transform: translateX(-47.0588%); } 47.4% { transform: translateX(-52.9412%); } 48.8% { transform: translateX(-58.8235%); } 50.2% { transform: translateX(-64.7059%); } 51.6% { transform: translateX(-70.5882%); } 53.0% { transform: translateX(-76.4706%); } 54.4% { transform: translateX(-82.3529%); } 55.8% { transform: translateX(-88.2353%); } 57.2% { transform: translateX(-94.1176%); } 100% { transform: translateX(-94.1176%); } }
   @keyframes espiar { from { transform: translateY(70%); } }
   @keyframes subir { from { transform: translateY(18%); opacity: 0; } }

@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html data-tema="escuro" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IdleBox: all your idle game accounts in one window</title>
 <meta name="description" content="A Windows app that opens several idle game accounts in the same window, each with its own login.">
 <meta name="theme-color" content="#0F0B1A">
+<script>
+// Tema do sistema, até a pessoa escolher outro no botão do topo.
+const temaDoSistema = matchMedia('(prefers-color-scheme: light)');
+function mostrarTema() {
+  const tema = localStorage.tema || (temaDoSistema.matches ? 'claro' : 'escuro');
+  document.documentElement.dataset.tema = tema;
+  document.querySelector('meta[name=theme-color]').content = tema === 'claro' ? '#F6F3FB' : '#0F0B1A';
+}
+function trocarTema() {
+  localStorage.tema = document.documentElement.dataset.tema === 'claro' ? 'escuro' : 'claro';
+  mostrarTema();
+}
+mostrarTema();
+temaDoSistema.addEventListener('change', mostrarTema);
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="IdleBox">
 <meta property="og:description" content="All your idle game accounts in one window.">
@@ -16,14 +31,14 @@
 <link rel="alternate" hreflang="pt" href="https://watsonandrade.github.io/idlebox-download/">
 <link rel="alternate" hreflang="en" href="https://watsonandrade.github.io/idlebox-download/en/">
 <link rel="icon" href="../img/icone.png">
-<link rel="preload" href="../img/en/notebook.webp" as="image" fetchpriority="high">
 <link rel="preload" href="../fontes/bai-jamjuree-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
 <header class="topo">
-  <a class="marca" href="./"><img src="../img/icone.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
+  <a class="marca" href="./"><img class="so-escuro" src="../img/icone.png" width="36" height="36" alt=""><img class="so-claro" src="../img/icone-claro.png" width="36" height="36" alt=""><span>Idle<b>Box</b></span></a>
   <nav aria-label="Sections"><a href="#layouts">Layouts</a><a href="#features">Features</a><a href="#questions">Questions</a></nav>
+  <button class="tema" type="button" onclick="trocarTema()"><span class="so-escuro" aria-label="Switch to the light theme">Light</span><span class="so-claro" aria-label="Switch to the dark theme">Dark</span></button>
   <a class="idioma" href="../" hreflang="pt" lang="pt-BR" onclick="localStorage.idioma = 'pt'">Português</a>
 </header>
 
@@ -34,24 +49,29 @@
       <p>IdleBox opens several idle game accounts side by side, each with its own login.</p>
       <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Download for Windows</a>
     </div>
-    <img class="notebook" src="../img/en/notebook.webp" width="2000" height="1700" fetchpriority="high" alt="Laptop running IdleBox with six accounts in a grid, and the mascot peeking from behind the screen">
+    <img class="so-escuro notebook" src="../img/en/notebook.webp" width="2000" height="1700" loading="lazy" fetchpriority="high" alt="Laptop running IdleBox with six accounts in a grid, and the mascot peeking from behind the screen">
+    <img class="so-claro notebook" src="../img/en/claro/notebook.webp" width="2000" height="1700" loading="lazy" fetchpriority="high" alt="Laptop running IdleBox with six accounts in a grid, and the mascot peeking from behind the screen">
   </section>
 
   <section class="corte">
     <div class="palco">
       <h2>From one account at a time to all at once</h2>
       <div class="janela">
-        <img class="depois" src="../img/en/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts open at the same time, in a grid">
-        <img class="metade cima" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="">
-        <img class="metade baixo" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-escuro depois" src="../img/en/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts open at the same time, in a grid">
+        <img class="so-claro depois" src="../img/en/claro/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts open at the same time, in a grid">
+        <img class="so-escuro metade cima" src="../img/en/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-claro metade cima" src="../img/en/claro/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-escuro metade baixo" src="../img/en/uma.webp" width="1800" height="1140" loading="lazy" alt="">
+        <img class="so-claro metade baixo" src="../img/en/claro/uma.webp" width="1800" height="1140" loading="lazy" alt="">
         <span class="fio"></span>
-        <span class="salto"><img src="../img/mascote-golpe.webp" width="7616" height="448" loading="lazy" alt="IdleBox mascot holding its sword"></span>
+        <span class="salto"><img class="so-escuro" src="../img/mascote-golpe.webp" width="7616" height="448" loading="lazy" alt="IdleBox mascot holding its sword"><img class="so-claro" src="../img/mascote-golpe-claro.webp" width="7616" height="448" loading="lazy" alt="IdleBox mascot holding its sword"></span>
       </div>
     </div>
   </section>
 
   <section class="logins">
-    <img src="../img/en/lista.webp" width="816" height="1384" loading="lazy" alt="IdleBox account list, split into the groups Main and Support, with the memory each account uses">
+    <img class="so-escuro" src="../img/en/lista.webp" width="816" height="1384" loading="lazy" alt="IdleBox account list, split into the groups Main and Support, with the memory each account uses">
+    <img class="so-claro" src="../img/en/claro/lista.webp" width="816" height="1384" loading="lazy" alt="IdleBox account list, split into the groups Main and Support, with the memory each account uses">
     <div>
       <h2>One login for each account</h2>
       <p>Accounts never mix, even when they are from the same game. Sign in to each one once, and the login stays saved on your computer.</p>
@@ -70,13 +90,19 @@
       <input type="radio" name="tela" id="t-grade"><label for="t-grade">Grid</label>
       <input type="radio" name="tela" id="t-foco" checked><label for="t-foco">One spotlighted</label>
       <div class="monitor">
-        <img class="espia" src="../img/mascote-rosto.webp" width="640" height="640" loading="lazy" alt="">
+        <img class="so-escuro espia" src="../img/mascote-rosto.webp" width="720" height="720" loading="lazy" alt="">
+        <img class="so-claro espia" src="../img/mascote-rosto-claro.webp" width="720" height="720" loading="lazy" alt="">
         <div class="vidro">
-          <img class="v-abas" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account filling the screen">
-          <img class="v-lado" src="../img/en/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with two accounts side by side">
-          <img class="v-pilha" src="../img/en/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account above the other">
-          <img class="v-grade" src="../img/en/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts in a grid">
-          <img class="v-foco" src="../img/en/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one large account and three small ones beside it">
+          <img class="so-escuro v-abas" src="../img/en/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account filling the screen">
+          <img class="so-claro v-abas" src="../img/en/claro/abas.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account filling the screen">
+          <img class="so-escuro v-lado" src="../img/en/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with two accounts side by side">
+          <img class="so-claro v-lado" src="../img/en/claro/lado.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with two accounts side by side">
+          <img class="so-escuro v-pilha" src="../img/en/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account above the other">
+          <img class="so-claro v-pilha" src="../img/en/claro/pilha.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one account above the other">
+          <img class="so-escuro v-grade" src="../img/en/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts in a grid">
+          <img class="so-claro v-grade" src="../img/en/claro/grade.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with four accounts in a grid">
+          <img class="so-escuro v-foco" src="../img/en/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one large account and three small ones beside it">
+          <img class="so-claro v-foco" src="../img/en/claro/foco.webp" width="1800" height="1140" loading="lazy" alt="IdleBox with one large account and three small ones beside it">
         </div>
         <div class="haste"></div><div class="base"></div>
       </div>
@@ -105,7 +131,8 @@
   </section>
 
   <section class="final">
-    <img src="../img/mascote-inteiro.webp" width="829" height="848" loading="lazy" alt="IdleBox mascot leaping with its sword in hand">
+    <img class="so-escuro" src="../img/mascote-inteiro.webp" width="900" height="900" loading="lazy" alt="IdleBox mascot leaping with its sword in hand">
+    <img class="so-claro" src="../img/mascote-inteiro-claro.webp" width="900" height="900" loading="lazy" alt="IdleBox mascot leaping with its sword in hand">
     <div>
       <h2>Install it and add your first account</h2>
       <a class="baixar" href="https://github.com/WatsonAndrade/idlebox-download/releases/latest/download/IdleBox-Setup.exe">Download for Windows</a>
